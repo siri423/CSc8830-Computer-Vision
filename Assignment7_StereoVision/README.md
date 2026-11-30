@@ -2,6 +2,8 @@
 
 This project demonstrates the three parts of CSc 8830 Assignment 7 with public benchmark data. The room example is a residential bedroom from the Redwood Indoor LiDAR-RGBD dataset; it is not a recording of my home.
 
+**Live app:** [Calibrated Stereo and Room Sizing](https://csc8830-assignment7-stereo.streamlit.app/)
+
 ## Run the app
 
 From this folder, install the packages and start Streamlit:
@@ -38,11 +40,11 @@ These are benchmark outputs, not hand measurements. The stereo box size depends 
 ## Assignment documents
 
 - `report/Assignment7_Report.pdf` is the written report draft.
-- `report/Handwritten_Derivation_Guide.pdf` gives the worked steps and image-point example for Part 2. The assignment requires the derivation itself to be handwritten or scanned. Write the derivation by hand, scan it, and append it to the report before submitting.
+- `report/Handwritten_Derivation_Guide.pdf` gives the worked equations, point pairs, normalization calculations, design matrix, and scale explanation for Part 2. The assignment requires the derivation itself to be handwritten or scanned. Write the derivation by hand, scan it with a document-scanner app or printer scanner, and append it to the report before submitting.
 - `report/Recording_Script.md` gives a short walkthrough for recording the app demonstration.
 - `report/Submission_Checklist.md` lists the remaining Classroom steps.
 
-Do not upload the report until the handwritten Part 2 pages have been appended.
+Do not upload the report until the handwritten Part 2 pages have been appended. A clear scanner-generated PDF is required; a casual camera photo of paper is not acceptable.
 
 ## Data sources and citations
 

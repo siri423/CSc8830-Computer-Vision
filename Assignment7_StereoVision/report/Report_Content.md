@@ -4,6 +4,8 @@
 
 **Repository:** https://github.com/siri423/CSc8830-Computer-Vision/tree/main/Assignment7_StereoVision
 
+**Live demonstration:** https://csc8830-assignment7-stereo.streamlit.app/
+
 ## Summary
 
 This project implements a calibrated-stereo object-sizing demonstration, an uncalibrated fundamental-matrix analysis, and a room-envelope estimator. It uses two cited public datasets: ETH3D for calibrated stereo and Redwood for a residential bedroom RGB-D sequence. The room is a benchmark scene, not the student's home.

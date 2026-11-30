@@ -36,7 +36,7 @@ Assignment 7 includes an ETH3D calibrated stereo demonstration, a Redwood bedroo
 | Module 4 | [Human Segmentation](https://csc8830-module4-human-seg.streamlit.app) |
 | Week 5 | [ClipCheck Video Understanding](https://csc8830-week5-clipcheck.streamlit.app) |
 | Module 6 | [Optical Flow and SfM](https://csc8830-module6-optical-flow-sfm.streamlit.app) |
-| Assignment 7 | Deployment pending |
+| Assignment 7 | [Calibrated Stereo and Room Sizing](https://csc8830-assignment7-stereo.streamlit.app/) |
 
 The Week 5 app reads `GEMINI_API_KEY` from its Streamlit Secrets settings.
 
