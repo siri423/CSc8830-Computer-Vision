@@ -1,0 +1,5 @@
+__pycache__/
+*.py[cod]
+.streamlit/secrets.toml
+data/public/ETH3D/*.7z
+data/public/ETH3D/room_video_sample/
