@@ -189,6 +189,7 @@ def main():
         raise FileNotFoundError("Run build_figures.py with the project Python before building the PDFs")
     build_pdf("Assignment 7 Report", REPORT_DIR / "Report_Content.md", REPORT_DIR / "Assignment7_Report.pdf", add_figures=True, skip_front=True)
     build_pdf("Part 2 Handwritten Derivation Guide", REPORT_DIR / "Handwritten_Derivation_Guide.md", REPORT_DIR / "Handwritten_Derivation_Guide.pdf")
+    build_pdf("Part 2 Concise Handwriting Reference", REPORT_DIR / "Part2_Concise_Handwriting_Reference.md", REPORT_DIR / "Part2_Concise_Handwriting_Reference.pdf")
     print("Built report and handwritten-derivation guide PDFs")
 
 

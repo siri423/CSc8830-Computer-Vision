@@ -8,6 +8,7 @@
 - [x] Compact Redwood bedroom RGB-D frame sample and trajectory poses
 - [x] Report draft with results, dataset citations, and limitations
 - [x] Worked guide with numeric steps for the handwritten uncalibrated-stereo derivation
+- [x] Short two-page reference for copying the derivation by hand
 - [x] Three-minute screen-recording script
 - [x] Public GitHub repository updated with the Assignment 7 folder
 - [x] Streamlit app deployed and checked at [csc8830-assignment7-stereo.streamlit.app](https://csc8830-assignment7-stereo.streamlit.app/)

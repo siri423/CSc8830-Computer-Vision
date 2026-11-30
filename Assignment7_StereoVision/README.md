@@ -40,6 +40,7 @@ These are benchmark outputs, not hand measurements. The stereo box size depends 
 ## Assignment documents
 
 - `report/Assignment7_Report.pdf` is the written report draft.
+- `report/Part2_Concise_Handwriting_Reference.pdf` is the shorter copy guide with the example points, normalization values, full design matrix, and final result. It is a reference only; write the submitted derivation yourself.
 - `report/Handwritten_Derivation_Guide.pdf` gives the worked equations, point pairs, normalization calculations, design matrix, and scale explanation for Part 2. The assignment requires the derivation itself to be handwritten or scanned. Write the derivation by hand, scan it with a document-scanner app or printer scanner, and append it to the report before submitting.
 - `report/Recording_Script.md` gives a short walkthrough for recording the app demonstration.
 - `report/Submission_Checklist.md` lists the remaining Classroom steps.
