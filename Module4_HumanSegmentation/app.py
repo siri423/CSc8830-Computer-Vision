@@ -160,10 +160,10 @@ with tabs[0]:
 
     st.subheader("Where each requirement lives")
     st.markdown("""
-- **Q1, RGB boundary** — the *RGB image* tab and `src/rgb_segment.py`
-- **Q2, thermal boundary** — the *Thermal image* tab and `src/thermal_segment.py`
-- **Compare with SAM2** — the *Compare with SAM2* tab and `src/compare.py`
-- **Q3, Fourier theory** — the *Theory* tab, `src/fourier.py`, and the report PDF
+- **Q1, RGB boundary**: the *RGB image* tab and `src/rgb_segment.py`
+- **Q2, thermal boundary**: the *Thermal image* tab and `src/thermal_segment.py`
+- **Compare with SAM2**: the *Compare with SAM2* tab and `src/compare.py`
+- **Q3, Fourier theory**: the *Theory* tab, `src/fourier.py`, and the report PDF
 """)
 
 # Q1 RGB

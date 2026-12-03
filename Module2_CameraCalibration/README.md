@@ -1,4 +1,4 @@
-# CSc 8830 Computer Vision — Module 2
+# CSc 8830 Computer Vision: Module 2
 ## Camera Calibration & Real-World Object Measurement
 
 A web application that (1) calibrates a smartphone camera from checkerboard
@@ -51,15 +51,15 @@ Overview · Step 1 Calibration · Step 2 Measure · Step 3 Validation · Theory.
 
 ## Run from the command line (optional)
 ```
-# Step 1 — calibrate (set --cols/--rows to your board's INNER corners)
+# Step 1: calibrate (set --cols/--rows to your board's INNER corners)
 python src/calibrate.py --images data/calibration_images \
     --cols 9 --rows 6 --square_size 24.0 --out outputs/calibration.npz --debug
 
-# Step 2 — measure one object (pixel endpoints of the dimension, distance in mm)
+# Step 2: measure one object (pixel endpoints of the dimension, distance in mm)
 python src/measure.py --calib outputs/calibration.npz \
     --p1 610,420 --p2 980,430 --distance 2500
 
-# Step 3 — validation + error stats (after filling measurements_log.csv)
+# Step 3: validation + error stats (after filling measurements_log.csv)
 python src/validate.py --calib outputs/calibration.npz \
     --log measurements_log.csv --out outputs/results
 ```
@@ -74,11 +74,11 @@ python src/validate.py --calib outputs/calibration.npz \
    the true object size). In the app, click the two endpoints of each dimension,
    enter the true size + distance, and log it. Collect 20 measurements.
 5. Run Step 3 → error statistics + plots.
-6. Record a screen capture of the web app performing Steps 1–3.
+6. Record a screen capture of the web app performing Steps 1 to 3.
 
 ## Development note (synthetic data)
 `src/synthetic.py` renders checkerboards and objects from a *virtual* camera
 with known intrinsics, to prove the code is correct before real photos exist
 (recovered fx,fy ≈ 1401 vs true 1400; validation error ≈ 0.1%). The **submitted
-calibration must use real smartphone photos** — synthetic images only test the
+calibration must use real smartphone photos**: synthetic images only test the
 code, they cannot recover your phone's real lens.

@@ -1,8 +1,6 @@
 # CSc 8830 Computer Vision
 
-Coursework for CSc 8830 (Computer Vision) at Georgia State University. Each module
-is a self-contained project with its own code, report and web app. Everything is
-in this one repository.
+Coursework for CSc 8830 (Computer Vision) at Georgia State University. The repository contains practical projects, reports and teaching materials, organized by assignment.
 
 Author: Sirichandana Bikkasani
 
@@ -16,9 +14,9 @@ Author: Sirichandana Bikkasani
 | 5 | Finding a person in a video with Gemini | [Week5_Challenge](Week5_Challenge) |
 | 6 | Optical flow, two-frame tracking, and planar multi-view reconstruction | [Module6_OpticalFlow_SfM](Module6_OpticalFlow_SfM) |
 | 7 | Calibrated stereo, uncalibrated stereo, and room sizing | [Assignment7_StereoVision](Assignment7_StereoVision) |
+| Final project | Bilinear interpolation and image warping lecture | [Final_Project](Final_Project) |
 
-Each project folder has a README and a Streamlit app. Reports and presentations
-are included where the assignment calls for them.
+The practical modules include Streamlit apps. The final-project folder contains the Question 2 teaching worksheet and its source.
 
 Week 5 includes a three-slide presentation, a project report, and a Streamlit
 prototype that uses the Gemini API. See the [Week 5 folder](Week5_Challenge).

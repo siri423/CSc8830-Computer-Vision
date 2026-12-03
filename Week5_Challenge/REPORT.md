@@ -36,7 +36,7 @@ Also record whether Gemini identified the intended person and described the visi
 | Measure | Observed result |
 |---|---|
 | Clip length | 7 seconds |
-| Gemini interval | 00:00–00:07 |
+| Gemini interval | 00:00 to 00:07 |
 | Gemini description | A worker in a warehouse checks the shelves and interacts with a tablet. |
 | Model call | Completed successfully; result shown in the app screenshot |
 | Manually reviewed interval | Not recorded; review the full clip before presenting a reference interval |

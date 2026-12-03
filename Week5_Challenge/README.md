@@ -6,7 +6,7 @@ Gemini 3.8 Flash was selected for the prototype because its API accepts video in
 
 ## Prototype and result
 
-The Streamlit app accepts a short video and a text question, sends them to Gemini, and displays an approximate time range and a brief description. A successful run on a seven-second warehouse clip returned 00:00–00:07 and described a worker checking shelves and using a tablet.
+The Streamlit app accepts a short video and a text question, sends them to Gemini, and displays an approximate time range and a brief description. A successful run on a seven-second warehouse clip returned 00:00 to 00:07 and described a worker checking shelves and using a tablet.
 
 - **Live app:** [ClipCheck](https://csc8830-week5-clipcheck.streamlit.app)
 - **Presentation:** [Three-slide deck](output/Week5_Challenge1_Presentation_v5.pptx)
