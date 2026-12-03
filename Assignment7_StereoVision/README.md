@@ -13,7 +13,7 @@ python -m pip install -r requirements.txt
 streamlit run app.py
 ```
 
-The application has three sections:
+The application has an Overview tab and three assignment sections:
 
 1. **Calibrated stereo object sizing** computes dense disparity with OpenCV StereoSGBM, compares it with the ETH3D reference disparity, and triangulates four selected points on a visible crate face.
 2. **Uncalibrated stereo** estimates a fundamental matrix from image matches and explains the extra metric constraint needed to report a real-world size.
@@ -40,7 +40,7 @@ These are benchmark outputs, not hand measurements. The stereo box size depends 
 ## Assignment documents
 
 - `report/Assignment7_Report.pdf` is the written report draft.
-- `report/Part2_Concise_Handwriting_Reference.pdf` contains a compact worked example with the example points, normalization values, full design matrix, and final result. It is a reference only; write the submitted derivation yourself.
+- `report/Part2_Concise_Handwriting_Reference.pdf` contains a compact worked example with point pairs, normalization values, full design matrix, and final result. It is a reference only; write the submitted derivation yourself.
 - `report/Handwritten_Derivation_Guide.pdf` gives the worked equations, point pairs, normalization calculations, design matrix, and scale explanation for Part 2. The assignment requires the derivation itself to be handwritten or scanned. Write the derivation by hand, scan it with a document-scanner app or printer scanner, and append it to the report before submitting.
 
 Do not upload the report until the handwritten Part 2 pages have been appended. A clear scanner-generated PDF is required; a casual camera photo of paper is not acceptable.

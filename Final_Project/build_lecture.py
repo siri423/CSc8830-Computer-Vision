@@ -97,6 +97,20 @@ for y,name,eq,desc in rows:
  text('<b>'+name+'</b>',48,y,235)
  text(eq,295,y,420,kind='formula')
  text(desc,295,y+33,420,kind='small')
+ # Outlines illustrate the changes in shape.
+ def outline(points, ox, oy):
+  path = c.beginPath(); path.moveTo(ox+points[0][0], H-oy-points[0][1])
+  for px,py in points[1:]: path.lineTo(ox+px,H-oy-py)
+  path.close(); c.setStrokeColor(ACCENT); c.drawPath(path)
+ outline([(0,0),(28,0),(28,20),(0,20)],58,y+42)
+ line(101,y+52,126,y+52)
+ shapes = {
+  'Translation': [(5,5),(33,5),(33,25),(5,25)],
+  'Rotation / rigid': [(10,0),(34,14),(24,31),(0,17)],
+  'Similarity': [(0,0),(37,0),(37,26),(0,26)],
+  'Affine': [(10,0),(45,0),(35,21),(0,21)],
+ }
+ outline(shapes[name],145,y+39)
 text('R(theta) has rows [cos(theta), -sin(theta)] and [sin(theta), cos(theta)].<br/>About a centre c, rotation is q = R(p - c) + c.',48,488,kind='small')
 finish()
 
