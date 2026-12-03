@@ -1,6 +1,6 @@
 # Assignment 7: Stereo Vision and Room Sizing
 
-This project demonstrates the three parts of CSc 8830 Assignment 7 with public benchmark data. The room example is a residential bedroom from the Redwood Indoor LiDAR-RGBD dataset; it is not a recording of my home.
+This project demonstrates the three parts of CSc 8830 Assignment 7 with public benchmark data. The room example is a residential bedroom from the Redwood Indoor LiDAR-RGBD dataset.
 
 **Live app:** [Calibrated Stereo and Room Sizing](https://csc8830-assignment7-stereo.streamlit.app/)
 

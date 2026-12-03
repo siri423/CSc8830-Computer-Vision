@@ -142,7 +142,7 @@ def show_uncalibrated():
         c1, c2 = st.columns(2)
         c1.metric("SIFT matches after ratio check", total)
         c2.metric("RANSAC inliers", inliers)
-        st.caption("This is an automatically estimated matrix for demonstrating the correspondence step; your handwritten page should show the derivation and chosen point pairs.")
+        st.caption("This matrix is estimated automatically to demonstrate the correspondence step. The full derivation is in the handwritten pages of the report.")
     except ValueError as exc:
         st.warning(str(exc))
     st.info(
@@ -194,7 +194,7 @@ def show_room():
         "The reported reference area is from the dataset, not from this app."
     )
     st.warning(
-        "This is a benchmark demonstration, not a measurement of your home. The dataset provides the RGB-D sequence and camera poses; "
+        "This is a benchmark demonstration on a public dataset. The dataset provides the RGB-D sequence and camera poses; "
         "it does not demonstrate camera-pose estimation from plain phone video."
     )
 
@@ -209,7 +209,7 @@ with tabs[0]:
         "- **Uncalibrated stereo:** estimate epipolar geometry and explain what additional information is needed for metric size.\n"
         "- **Room sizing:** fuse registered depth from sampled bedroom video frames using the supplied camera trajectory."
     )
-    st.info("All examples use cited public benchmark data. The included room is a benchmark bedroom, not the student's home.")
+    st.info("All examples use cited public benchmark data. The room is a residential bedroom from the Redwood dataset.")
     st.markdown("**Data sources:** ETH3D stereo benchmark and the Redwood Indoor LiDAR-RGBD dataset. See the project README for dataset citations and license notes.")
 with tabs[1]:
     show_stereo()

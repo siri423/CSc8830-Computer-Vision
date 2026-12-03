@@ -25,7 +25,7 @@ Module 6 includes a Streamlit demonstration, four calibrated checkerboard views,
 and the report and analysis outputs for optical flow and multi-view geometry.
 See [Module 6](Module6_OpticalFlow_SfM) for setup and required video inputs.
 
-Assignment 7 includes an ETH3D calibrated stereo demonstration, a Redwood bedroom RGB-D room estimator, a report draft, and a concise handwritten-derivation reference. See [Assignment 7](Assignment7_StereoVision). The report must have the student's handwritten Part 2 pages appended before submission.
+Assignment 7 includes an ETH3D calibrated stereo demonstration, a Redwood bedroom RGB-D room estimator, and a final report with the scanned handwritten Part 2 derivation. See [Assignment 7](Assignment7_StereoVision). The report must have the student's handwritten Part 2 pages appended before submission.
 
 ## Live web apps
 

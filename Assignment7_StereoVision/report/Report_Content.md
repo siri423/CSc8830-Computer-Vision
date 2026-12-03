@@ -64,7 +64,7 @@ The earlier Module 2 folder contains real checkerboard calibration images and te
 
 - The crate dimensions are an estimate based on user-adjustable image points and computed disparity; the sample does not provide a tape-measured crate size.
 - The room estimator uses RGB-D data and supplied camera poses. It is not a monocular RGB-video system and does not estimate camera motion itself.
-- The bedroom is public benchmark data, not the student's home.
+- The bedroom comes from a public benchmark dataset.
 - Uncalibrated stereo alone has projective ambiguity and unknown metric scale. Absolute dimensions require additional assumptions or reference data.
 - Only 100 keyframes are included in the repository; the original multi-gigabyte archives are not.
 
