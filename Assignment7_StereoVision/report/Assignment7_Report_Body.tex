@@ -1,0 +1,125 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.7in]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small CSc 8830: Computer Vision}
+\fancyhead[R]{\small Assignment 7}
+\fancyfoot[C]{\thepage}
+\newcommand{\heading}[1]{\par\vspace{5pt}{\large\bfseries #1}\par}
+\begin{document}
+{\LARGE\bfseries Stereo Vision and Room Measurement}\par
+\textbf{Sirichandana Bikkasani}\hfill Fall 2026\par
+\textbf{Code:} \href{https://github.com/siri423/CSc8830-Computer-Vision/tree/main/Assignment7_StereoVision}{github.com/siri423/CSc8830-Computer-Vision/Assignment7\_StereoVision}\par
+\textbf{Live app:} \url{https://csc8830-assignment7-stereo.streamlit.app/}
+
+I used ETH3D stereo images to estimate the dimensions of a visible crate panel and a Redwood bedroom RGB-D sequence to estimate room dimensions. Both are public datasets. The five scanned pages at the end contain my handwritten solution for Part 2.
+
+\heading{Part 1. Object dimensions using calibrated stereo}
+The ETH3D delivery-area sample supplies a rectified stereo pair and camera calibration [1]. The images are $711\times435$ pixels, with $f_x=f_y=711.415$ pixels, principal point $(376.739,222.302)$, and baseline $B=59.9701$ mm. The two cameras have the same principal point, so the disparity offset is zero.
+
+StereoSGBM estimates disparity $d=u_L-u_R$ [5]. Depth and camera coordinates are
+\[
+Z=\frac{f_xB}{d},\qquad X=\frac{(u-c_x)Z}{f_x},\qquad Y=\frac{(v-c_y)Z}{f_y}.
+\]
+I selected four corners on the visible upper front panel. The full crate extends below the image, so the measurement refers to this panel. A local median of valid disparities reduces sensitivity to individual pixels.
+\begin{center}
+\includegraphics[width=\linewidth]{figures/stereo_sample.png}\par
+{\small Left: selected panel. Middle: right image. Right: computed disparity.}
+\end{center}
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Corner & Image point $(u,v)$ & Disparity (px) & Depth (m)\\
+\midrule
+Top-left & $(303,257)$ & 23.0000 & 1.855\\
+Top-right & $(611,236)$ & 17.8125 & 2.395\\
+Bottom-left & $(302,403)$ & 22.9375 & 1.860\\
+Bottom-right & $(608,350)$ & 17.3125 & 2.464\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, the first corner has $Z=711.415(59.9701)/23=1854.94$ mm. Each edge is measured as $\|\mathbf X_j-\mathbf X_i\|_2$. Averaging opposite edges gives
+\[
+\text{Width}=\frac{1.12075+1.16581}{2}=1.14328\text{ m},\qquad
+\text{Height}=\frac{0.38201+0.40241}{2}=0.39221\text{ m}.
+\]
+The mean corner depth is $2.144$ m. Opposite widths differ by about $4.5$ cm and heights by $2.0$ cm, so the dimensions should be treated as approximate.
+
+\textbf{Validation.} Against ETH3D's non-occluded reference disparity, 192,481 of 214,454 reference-valid pixels have positive estimates: $89.8\%$ coverage. Mean absolute error is $0.241$ px, median error $0.172$ px, and the 90th-percentile error $0.502$ px. This validates disparity, not a physical ruler measurement of the panel.
+
+\newpage
+\heading{Part 3. Room dimensions from video frames}
+I used the residential-bedroom sequence from Redwood [2]. It includes color frames, registered depth, calibration, and camera poses. The app uses 100 frame pairs sampled every 200 frames from the original 30 fps sequence. The color preview is accelerated; the calculation uses the depth and pose for each sampled frame.
+
+Images are resized from $640\times480$ to $320\times240$. The scaled intrinsics are
+\[
+K=\begin{bmatrix}262.5&0&159.75\\0&262.5&119.75\\0&0&1\end{bmatrix}.
+\]
+Depth values are converted from millimeters to meters. The app samples every sixth pixel and retains finite depths between $0.35$ and $6.0$ m. Each point is back-projected and transformed using the supplied camera-to-world pose:
+\[
+\mathbf X_c=ZK^{-1}\begin{bmatrix}u\\v\\1\end{bmatrix},\qquad
+\begin{bmatrix}\mathbf X_w\\1\end{bmatrix}
+=T_{cw}\begin{bmatrix}\mathbf X_c\\1\end{bmatrix}.
+\]
+After combining the points, the app uses the 5th and 95th percentiles along each world axis. With $Y$ as the vertical axis,
+\[
+L=Q_{95}(X)-Q_5(X),\quad W=Q_{95}(Z)-Q_5(Z),\quad
+H=Q_{95}(Y)-Q_5(Y),\quad A=LW.
+\]
+\begin{center}
+\includegraphics[width=0.58\linewidth]{figures/room_envelope.png}\par
+{\small Top-down point cloud; the rectangle shows the percentile envelope.}
+\end{center}
+\begin{center}
+\begin{tabular}{lr@{\qquad}lr}
+\toprule
+Length & 4.54 m & Width & 4.81 m\\
+Height & 3.70 m & Combined points & 178,520\\
+Estimated floor area & 21.83 m$^2$ & Published room area & 21.01 m$^2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Using the unrounded estimated area,
+\[
+\text{Area difference}=\frac{|21.82595-21.01|}{21.01}\times100\%=3.88\%\approx3.9\%.
+\]
+This is an estimate of the observed room envelope. The method reduces extreme coordinates but does not explicitly fit walls, floor, or ceiling or remove furniture. It uses provided depth and poses; camera-motion estimation from ordinary color video is outside this implementation. Only floor area has a published comparison here; the three individual dimensions have not been independently validated.
+
+\newpage
+\heading{Part 2. Handwritten uncalibrated-stereo derivation}
+My five scanned handwritten pages follow this report. They cover the epipolar constraint, expansion of the fundamental-matrix equation, an example design-matrix row, metric recovery under stated assumptions, triangulation, and conversion from reconstructed units to physical dimensions [3,4].
+
+The numerical example is illustrative. It gives a rectangle measuring $0.60$ m by $0.40$ m after applying a known scale; those values are not measurements of the ETH3D panel in Part 1. The intrinsics introduced in the theoretical epipolar derivation explain the relationship between $E$ and $F$. They are not required as inputs when estimating $F$ directly from image matches.
+
+The app includes a supporting correspondence demonstration: SIFT matching with a ratio test gives 526 candidate matches, and RANSAC retains 484 inliers in the checked run. It estimates the fundamental matrix without using the supplied camera calibration. The handwritten solution explains why that matrix alone does not determine physical size.
+
+\heading{Running and demonstrating the application}
+The repository contains the Python application, core calculations, compact dataset samples, report source, and dataset references. From the \texttt{Assignment7\_StereoVision} folder, run:
+\begin{verbatim}
+python -m pip install -r requirements.txt
+streamlit run app.py
+\end{verbatim}
+The live app opens with four tabs: Overview, Part 1: Stereo size, Part 2: Derivation, and Part 3: Room size. Part 1 allows the selected image coordinates to be changed. Part 3 includes a video preview and a frame selector showing the color and depth images. The frame selector changes the displayed frame; room dimensions are calculated from all 100 sampled frames.
+
+The supplied dataset calibration is used directly. Earlier checkerboard and object photographs are not inputs to these calculations. No API key is required. The local application render completed without exceptions, and the reported dimensions were recomputed from the included samples. The demonstration recording is submitted separately.
+
+\heading{References}
+\begin{enumerate}
+\setlength{\itemsep}{4pt}
+\item T. Sch\"ops et al. ``A Multi-View Stereo Benchmark with High-Resolution Images and Multi-Camera Videos.'' CVPR, 2017. \href{https://eth3d.ethz.ch/overview}{ETH3D benchmark}. The stereo data is distributed under CC BY-NC-SA 4.0.
+\item J. Park, Q.-Y. Zhou, and V. Koltun. ``Colored Point Cloud Registration Revisited.'' ICCV, 2017. \href{https://www.redwood-data.org/indoor_lidar_rgbd/}{Redwood Indoor LiDAR-RGBD dataset}, bedroom sequence. The dataset provides the depth, poses, and published floor area.
+\item R. Hartley. ``In Defense of the Eight-Point Algorithm.'' \textit{IEEE Transactions on Pattern Analysis and Machine Intelligence}, 19(6), 580--593, 1997.
+\item R. Hartley and A. Zisserman. \textit{Multiple View Geometry in Computer Vision}, 2nd edition. Cambridge University Press, 2004.
+\item OpenCV documentation: \href{https://docs.opencv.org/4.x/d2/d85/classcv_1_1StereoSGBM.html}{StereoSGBM}, \href{https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html}{camera calibration and 3D reconstruction}, and \href{https://docs.opencv.org/4.x/da/df5/tutorial_py_sift_intro.html}{SIFT feature detection}.
+\end{enumerate}
+\vspace{8pt}
+\textbf{Appendix: original handwritten Part 2 solution}\par
+The following five pages preserve the submitted scan in its original order.
+\end{document}

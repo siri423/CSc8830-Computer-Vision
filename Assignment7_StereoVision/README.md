@@ -37,15 +37,15 @@ The current run produces:
 
 These are benchmark outputs, not hand measurements. The stereo box size depends on where the four points are placed. The room estimate uses the benchmark's provided poses and depth, and a 5th-to-95th percentile point-cloud envelope; it is not a test of plain RGB phone video or camera-pose estimation.
 
-## Assignment documents
+## Report
 
-- [Complete Part 2 derivation reference](report/Assignment7_Part2_Complete_Reference.pdf): the existing epipolar calculation plus the metric-upgrade and object-dimension steps. It is a typed reference, not the required handwritten appendix.
+- [Final report with the handwritten Part 2 appendix](report/Assignment7_Report.pdf)
+- [LaTeX report source](report/Assignment7_Report_Body.tex)
+- [Original handwritten Part 2 scan](report/Part2_Handwritten.pdf)
 
-- `report/Assignment7_Report.pdf` is the written report draft.
-- `report/Part2_Concise_Handwriting_Reference.pdf` contains a compact worked example with point pairs, normalization values, full design matrix, and final result. It is a reference only; write the submitted derivation yourself.
-- `report/Handwritten_Derivation_Guide.pdf` gives the worked equations, point pairs, normalization calculations, design matrix, and scale explanation for Part 2. The assignment requires the derivation itself to be handwritten or scanned. Write the derivation by hand, scan it with a document-scanner app or printer scanner, and append it to the report before submitting.
+The final PDF includes the report and all five handwritten pages. The demonstration video is submitted separately.
 
-Do not upload the report until the handwritten Part 2 pages have been appended. A clear scanner-generated PDF is required; a casual camera photo of paper is not acceptable.
+To rebuild the PDF, install Tectonic and the Python package `pypdf`, then run `python report/build_final_report.py` from this assignment folder. These tools are only needed to build the report; the app uses `requirements.txt`.
 
 ## Data sources and citations
 

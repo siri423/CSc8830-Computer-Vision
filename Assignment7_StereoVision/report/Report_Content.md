@@ -1,3 +1,5 @@
+<!-- Supplementary text summary. The final report is built from Assignment7_Report_Body.tex and Part2_Handwritten.pdf using build_final_report.py. -->
+
 # CSc 8830 Computer Vision: Assignment 7
 
 **Stereo object sizing, uncalibrated stereo, and room dimensions from RGB-D video**  
@@ -38,7 +40,7 @@ The key equations are `x'^T F x = 0` and the row form `[u'u, u'v, u', v'u, v'v, 
 
 An important geometric limitation is that an uncalibrated fundamental matrix alone does not determine metric dimensions. A metric result requires a self-calibration or metric-upgrade constraint and a known physical scale. The derivation distinguishes these steps: a known length sets scale only after the projective distortion has been resolved.
 
-**Required handwritten appendix:** The assignment explicitly rejects typed solutions for this part. The student must handwrite or scan the derivation and append it to this report before upload.
+**Handwritten appendix:** The final PDF includes five original scanned handwritten pages for Part 2. The scan covers the epipolar derivation, example design-matrix row, metric recovery, triangulation, and illustrative size calculation.
 
 ## Part 3: room dimensions from RGB-D video
 

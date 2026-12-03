@@ -5,6 +5,7 @@ from __future__ import annotations
 import html
 import re
 import sys
+import subprocess
 from pathlib import Path
 
 from reportlab.lib import colors
@@ -187,7 +188,7 @@ def build_pdf(title: str, md_file: Path, output: Path, *, add_figures=False, ski
 def main():
     if not (FIG_DIR / "stereo_sample.png").exists() or not (FIG_DIR / "room_envelope.png").exists():
         raise FileNotFoundError("Run build_figures.py with the project Python before building the PDFs")
-    build_pdf("Assignment 7 Report", REPORT_DIR / "Report_Content.md", REPORT_DIR / "Assignment7_Report.pdf", add_figures=True, skip_front=True)
+    subprocess.run([sys.executable, str(REPORT_DIR / "build_final_report.py")], check=True)
     build_pdf("Part 2 Handwritten Derivation Guide", REPORT_DIR / "Handwritten_Derivation_Guide.md", REPORT_DIR / "Handwritten_Derivation_Guide.pdf")
     build_pdf("Part 2 Concise Handwriting Reference", REPORT_DIR / "Part2_Concise_Handwriting_Reference.md", REPORT_DIR / "Part2_Concise_Handwriting_Reference.pdf")
     print("Built report and handwritten-derivation guide PDFs")
