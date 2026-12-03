@@ -39,6 +39,8 @@ These are benchmark outputs, not hand measurements. The stereo box size depends 
 
 ## Assignment documents
 
+- [Complete Part 2 derivation reference](report/Assignment7_Part2_Complete_Reference.pdf): the existing epipolar calculation plus the metric-upgrade and object-dimension steps. It is a typed reference, not the required handwritten appendix.
+
 - `report/Assignment7_Report.pdf` is the written report draft.
 - `report/Part2_Concise_Handwriting_Reference.pdf` contains a compact worked example with point pairs, normalization values, full design matrix, and final result. It is a reference only; write the submitted derivation yourself.
 - `report/Handwritten_Derivation_Guide.pdf` gives the worked equations, point pairs, normalization calculations, design matrix, and scale explanation for Part 2. The assignment requires the derivation itself to be handwritten or scanned. Write the derivation by hand, scan it with a document-scanner app or printer scanner, and append it to the report before submitting.

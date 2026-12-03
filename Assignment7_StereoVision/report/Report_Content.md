@@ -32,7 +32,7 @@ The estimated disparity was compared pixel-by-pixel with the ETH3D non-occluded 
 
 ## Part 2: uncalibrated stereo derivation
 
-The app detects SIFT features, applies a ratio test, and estimates `F` with RANSAC. In the recorded run, 526 matches passed the ratio check and 484 were RANSAC inliers. The handwritten derivation uses eight spatially distributed correspondences and the normalized eight-point method. The worked matrix and point pairs appear in `report/Handwritten_Derivation_Guide.pdf`.
+The app detects SIFT features, applies a ratio test, and estimates `F` with RANSAC. In the verified app run, 526 matches passed the ratio check and 484 were RANSAC inliers. The handwritten derivation uses eight spatially distributed correspondences and the normalized eight-point method. The worked matrix, point pairs, metric-upgrade procedure, and illustrative edge-size calculation appear in `report/Assignment7_Part2_Complete_Reference.pdf`. The additional metric example is synthetic and is not an independent measurement of the ETH3D crate.
 
 The key equations are `x'^T F x = 0` and the row form `[u'u, u'v, u', v'u, v'v, v', u, v, 1] f = 0`. After solving the null-space system, the matrix is constrained to rank two. Rectification and projective triangulation can then be derived.
 
@@ -46,7 +46,7 @@ An important geometric limitation is that an uncalibrated fundamental matrix alo
 
 The room demonstration uses 100 synchronized RGB/depth frames sampled every 200 frames from the Redwood bedroom sequence. The original sequence is 640 by 480 at 30 fps. For a compact app sample, each image is resized to 320 by 240, the intrinsics are scaled accordingly, and the matching camera-to-world poses are retained. Depth is stored in millimeters and converted to meters.
 
-For each depth pixel, the app back-projects `(u, v, Z)` using the supplied intrinsics. It transforms the points with the dataset camera pose and combines them in a shared coordinate frame. The 5th-to-95th percentile envelope is used to reduce isolated depth outliers and points on furniture. The horizontal envelope gives length and width; the vertical envelope gives height.
+For each depth pixel, the app back-projects `(u, v, Z)` using the supplied intrinsics. It transforms the points with the dataset camera pose and combines them in a shared coordinate frame. The 5th-to-95th percentile envelope reduces extreme coordinate values. It does not explicitly distinguish walls from furniture. The horizontal envelope gives length and width; the vertical envelope gives height.
 
 ### Results
 

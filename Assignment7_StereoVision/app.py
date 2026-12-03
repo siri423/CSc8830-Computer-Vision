@@ -147,7 +147,7 @@ def show_uncalibrated():
         st.warning(str(exc))
     st.info(
         "A fundamental matrix alone gives projective geometry, not a unique real-world length. "
-        "To report metric object dimensions, the derivation must state the extra scale or self-calibration constraint used. "
+        "To report metric object dimensions, the derivation must state the extra metric-upgrade constraints and scale reference used. "
         "The worked guide explains this limitation instead of inventing a physical scale."
     )
     st.markdown("**Derivation stages**")
@@ -156,7 +156,7 @@ def show_uncalibrated():
         "2. Use at least eight non-degenerate matches to form the epipolar equations.\n"
         "3. Solve for the rank-two fundamental matrix and check epipolar residuals.\n"
         "4. Rectify the pair and form a projective reconstruction.\n"
-        "5. Add a documented metric constraint to set scale before reporting real dimensions."
+        "5. Upgrade to metric geometry, then set physical scale before measuring reconstructed edges."
     )
 
 
@@ -179,8 +179,8 @@ def show_room():
     depth_col.image(cv2.applyColorMap(depth_vis, cv2.COLORMAP_TURBO), caption="Registered depth (colorized for display)", use_container_width=True)
 
     a, b, c = st.columns(3)
-    a.metric("Estimated long side", f"{room['length_m']:.2f} m")
-    b.metric("Estimated short side", f"{room['width_m']:.2f} m")
+    a.metric("Estimated room length", f"{room['length_m']:.2f} m")
+    b.metric("Estimated room width", f"{room['width_m']:.2f} m")
     c.metric("Estimated height", f"{room['height_m']:.2f} m")
     a, b, c = st.columns(3)
     a.metric("Estimated floor area", f"{room['area_m2']:.2f} m²")
@@ -190,7 +190,7 @@ def show_room():
     st.image(make_room_plot(cloud), caption="Top-down view of fused RGB-D points", use_container_width=True)
     st.caption(
         f"The estimate fuses {room['point_count']:,} sampled depth points from {room['frame_count']} keyframes. "
-        "The 5th-to-95th percentile envelope reduces the effect of isolated depth outliers and furniture. "
+        "The 5th-to-95th percentile envelope reduces extreme coordinate values; it does not identify walls or remove furniture explicitly. "
         "The reported reference area is from the dataset, not from this app."
     )
     st.warning(
