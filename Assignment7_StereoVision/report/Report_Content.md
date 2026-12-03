@@ -18,11 +18,11 @@ The ETH3D sample provides a rectified left/right image pair, focal length `f = 7
 
 `Z = fB / d`, `X = (u - cx) Z / fx`, and `Y = (v - cy) Z / fy`.
 
-It triangulates four points on the visible front face of a wooden crate and computes 3D Euclidean edge lengths. The default points are approximately `(220,250)`, `(590,250)`, `(220,350)`, and `(590,350)` in the left image; the app lets the viewer adjust them.
+It triangulates four manually selected corners of the visible upper front panel of a wooden crate and computes 3D Euclidean edge lengths. The default points are approximately `(303,257)`, `(611,236)`, `(302,403)`, and `(608,350)` in the left image. The first report figure outlines this panel; the app lets the viewer adjust its corners. The full crate extends below the image, so the measurement is of this visible panel, not the entire crate.
 
 ### Results
 
-At the default points, the four local median disparities are approximately 18.06, 18.00, 17.38, and 17.69 pixels. The corresponding depths are 2.362, 2.370, 2.455, and 2.412 m. The mean depth is 2.400 m. Triangulated top and bottom edge lengths are 1.231 and 1.265 m; left and right edge lengths are 0.362 and 0.343 m. The reported average face dimensions are therefore approximately **1.248 m wide by 0.353 m high**.
+At the selected panel corners, the local median disparities are 23.00, 17.8125, 22.9375, and 17.3125 pixels. The corresponding depths are 1.855, 2.395, 1.860, and 2.464 m, with mean depth **2.144 m**. The top and bottom widths are 1.121 and 1.166 m; the left and right heights are 0.382 and 0.402 m. Their averages give an estimated panel size of **1.143 m wide by 0.392 m high**. Opposite-edge differences are approximately 4.5 cm for width and 2.0 cm for height, showing the effect of point selection and disparity uncertainty.
 
 This is an image-based estimate, not a tape-measured crate dimension. Its accuracy depends on selecting true corners on the same face and on valid disparity near each point.
 
@@ -32,11 +32,11 @@ The estimated disparity was compared pixel-by-pixel with the ETH3D non-occluded 
 
 ## Part 2: uncalibrated stereo derivation
 
-The app detects SIFT features, applies a ratio test, and estimates `F` with RANSAC. In the verified app run, 526 matches passed the ratio check and 484 were RANSAC inliers. The handwritten derivation uses eight spatially distributed correspondences and the normalized eight-point method. The worked matrix, point pairs, metric-upgrade procedure, and illustrative edge-size calculation appear in `report/Assignment7_Part2_Complete_Reference.pdf`. The additional metric example is synthetic and is not an independent measurement of the ETH3D crate.
+The app detects SIFT features, applies a ratio test, and estimates `F` with RANSAC. In the verified app run, 526 matches passed the ratio check and 484 were RANSAC inliers. This demonstrates the correspondence stage without using the supplied intrinsics or baseline. The Part 2 derivation covers the normalized eight-point method, additional scene assumptions for metric recovery, triangulation, and conversion of edge lengths to meters. Its numerical example is illustrative, not a measurement of the ETH3D crate.
 
 The key equations are `x'^T F x = 0` and the row form `[u'u, u'v, u', v'u, v'v, v', u, v, 1] f = 0`. After solving the null-space system, the matrix is constrained to rank two. Rectification and projective triangulation can then be derived.
 
-An important geometric limitation is that an uncalibrated fundamental matrix alone does not determine metric dimensions. A metric result requires a self-calibration or metric-upgrade constraint and a known physical scale. The handwritten work must show this distinction rather than claim that F alone gives a length.
+An important geometric limitation is that an uncalibrated fundamental matrix alone does not determine metric dimensions. A metric result requires a self-calibration or metric-upgrade constraint and a known physical scale. The derivation distinguishes these steps: a known length sets scale only after the projective distortion has been resolved.
 
 **Required handwritten appendix:** The assignment explicitly rejects typed solutions for this part. The student must handwrite or scan the derivation and append it to this report before upload.
 
@@ -46,7 +46,7 @@ An important geometric limitation is that an uncalibrated fundamental matrix alo
 
 The room demonstration uses 100 synchronized RGB/depth frames sampled every 200 frames from the Redwood bedroom sequence. The original sequence is 640 by 480 at 30 fps. For a compact app sample, each image is resized to 320 by 240, the intrinsics are scaled accordingly, and the matching camera-to-world poses are retained. Depth is stored in millimeters and converted to meters.
 
-For each depth pixel, the app back-projects `(u, v, Z)` using the supplied intrinsics. It transforms the points with the dataset camera pose and combines them in a shared coordinate frame. The 5th-to-95th percentile envelope reduces extreme coordinate values. It does not explicitly distinguish walls from furniture. The horizontal envelope gives length and width; the vertical envelope gives height.
+For each depth pixel, the app back-projects `(u, v, Z)` using the supplied intrinsics. It transforms the points with the dataset camera pose and combines them in a shared coordinate frame. The 5th-to-95th percentile envelope reduces extreme coordinate values. It does not explicitly distinguish walls from furniture. The horizontal envelope gives length and width; the vertical envelope gives height. In equations, `X_camera = Z K^-1 [u,v,1]^T`, and `[X_world,1]^T = T_camera_to_world [X_camera,1]^T`. For each axis `j`, the envelope extent is `Q95(X_j) - Q5(X_j)`. This estimates the observed scene envelope rather than fitting wall, floor, and ceiling planes.
 
 ### Results
 
@@ -71,5 +71,6 @@ The earlier Module 2 folder contains real checkerboard calibration images and te
 1. Schöps, T., Schönberger, J. L., Galliani, S., Sattler, T., Schindler, K., Geiger, A., and Cremers, D. “A Multi-View Stereo Benchmark with High-Resolution Images and Multi-Camera Videos.” CVPR, 2017. [ETH3D benchmark](https://eth3d.ethz.ch/overview).
 2. Park, J., Zhou, Q.-Y., and Koltun, V. “Colored Point Cloud Registration Revisited.” ICCV, 2017. [Redwood Indoor LiDAR-RGBD dataset](https://www.redwood-data.org/indoor_lidar_rgbd/).
 3. Hartley, R. I. “In Defense of the Eight-Point Algorithm.” IEEE Transactions on Pattern Analysis and Machine Intelligence, 1997.
-4. OpenCV documentation, StereoSGBM and feature matching APIs. [OpenCV documentation](https://docs.opencv.org/).
+4. Hartley, R., and Zisserman, A. *Multiple View Geometry in Computer Vision*, second edition, Cambridge University Press, 2004.
+5. OpenCV documentation, StereoSGBM and feature matching APIs. [OpenCV documentation](https://docs.opencv.org/).
 

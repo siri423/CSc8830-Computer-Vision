@@ -26,6 +26,13 @@ images = [
     Image.fromarray(sample["right"]).convert("RGB"),
     Image.fromarray(cv2.cvtColor(make_disparity_preview(disp), cv2.COLOR_BGR2RGB)),
 ]
+marked = images[0].copy()
+mark = ImageDraw.Draw(marked)
+corners = [(303, 257), (611, 236), (608, 350), (302, 403)]
+mark.line(corners + [corners[0]], fill=(255, 90, 50), width=3)
+for x, y in corners:
+    mark.ellipse((x-4, y-4, x+4, y+4), fill=(255, 210, 30))
+images[0] = marked
 for index, (label, image) in enumerate(zip(["Left view", "Right view", "SGBM disparity"], images)):
     image.thumbnail((panel_w - 12, panel_h - 12))
     x = index * panel_w + (panel_w - image.width) // 2

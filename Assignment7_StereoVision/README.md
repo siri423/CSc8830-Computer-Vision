@@ -15,11 +15,11 @@ streamlit run app.py
 
 The application has an Overview tab and three assignment sections:
 
-1. **Calibrated stereo object sizing** computes dense disparity with OpenCV StereoSGBM, compares it with the ETH3D reference disparity, and triangulates four selected points on a visible crate face.
+1. **Calibrated stereo object sizing** computes dense disparity with OpenCV StereoSGBM, compares it with the ETH3D reference disparity, and triangulates four selected corners of the visible upper front panel of a crate.
 2. **Uncalibrated stereo** estimates a fundamental matrix from image matches and explains the extra metric constraint needed to report a real-world size.
 3. **Room sizing** fuses depth points from sampled bedroom video frames using the dataset camera poses, then estimates the room envelope and floor area.
 
-The image coordinates in Part 1 can be edited in the app. The default four points are approximate and should be moved onto the same visible face before interpreting the result.
+The image coordinates in Part 1 can be edited in the app. The default points outline the visible upper front panel. They are approximate corner selections; the full crate extends below the image, so the result describes the panel rather than the full crate.
 
 ## Data and results
 
@@ -31,7 +31,7 @@ The current run produces:
 
 - Stereo disparity valid-pixel coverage: 89.8%
 - Mean absolute disparity error against ETH3D reference: 0.241 px
-- Example crate-face estimate at the default points: about 1.25 m wide by 0.35 m high, at about 2.40 m depth
+- Visible front-panel estimate at the default points: about 1.14 m wide by 0.39 m high, at about 2.14 m mean depth
 - Redwood bedroom estimate from 100 sampled RGB-D frames: about 4.54 m by 4.81 m by 3.70 m, with an estimated floor area of 21.83 m²
 - Published Redwood bedroom area: 21.01 m²; estimated area difference: 3.9%
 

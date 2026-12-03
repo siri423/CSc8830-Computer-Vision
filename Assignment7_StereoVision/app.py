@@ -54,7 +54,7 @@ def show_stereo():
     )
 
     preview = make_disparity_preview(disparity)
-    st.image(preview, caption="Computed disparity: warmer colors indicate larger disparity and closer points", use_container_width=True)
+    st.image(preview, channels="BGR", caption="Computed disparity: warmer colors indicate larger disparity and closer points", use_container_width=True)
     cols = st.columns(3)
     cols[0].metric("Reference pixels evaluated", f"{metrics['reference_pixels']:,}")
     cols[1].metric("Valid disparity coverage", f"{metrics['coverage'] * 100:.1f}%")
@@ -67,9 +67,9 @@ def show_stereo():
             "disparity, not the physical dimensions of the wooden crate."
         )
 
-    st.subheader("Estimate a visible rectangular face")
+    st.subheader("Estimate the visible upper front panel")
     st.write("Enter approximate image coordinates for the four face corners. The coordinates are in pixels, with (0, 0) at the upper left.")
-    defaults = [(220, 250), (590, 250), (220, 350), (590, 350)]
+    defaults = [(303, 257), (611, 236), (302, 403), (608, 350)]
     labels = ["Top-left", "Top-right", "Bottom-left", "Bottom-right"]
     coordinate_cols = st.columns(4)
     corners = []
@@ -176,7 +176,7 @@ def show_room():
     image_col.image(selected["color"], caption=f"Bedroom RGB frame {selected['frame']}", use_container_width=True)
     depth_vis = np.clip(selected["depth_m"] / 6.0 * 255, 0, 255).astype(np.uint8)
     depth_vis[selected["depth_m"] <= 0] = 0
-    depth_col.image(cv2.applyColorMap(depth_vis, cv2.COLORMAP_TURBO), caption="Registered depth (colorized for display)", use_container_width=True)
+    depth_col.image(cv2.applyColorMap(depth_vis, cv2.COLORMAP_TURBO), channels="BGR", caption="Registered depth (colorized for display)", use_container_width=True)
 
     a, b, c = st.columns(3)
     a.metric("Estimated room length", f"{room['length_m']:.2f} m")
